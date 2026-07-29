@@ -749,6 +749,27 @@ label.mw-label { font-weight: 600; font-size: 0.9rem; color: var(--mw-navy); mar
 .mw-map-placeholder .inner { padding: 2rem; }
 .mw-map-placeholder i { font-size: 2.5rem; color: var(--mw-blue); margin-bottom: 1rem; }
 
+/* Inline notice banner (e.g. "5L containers available") */
+.mw-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  background: rgba(30, 111, 217, 0.1);
+  border: 1px solid rgba(30, 111, 217, 0.25);
+  color: var(--mw-navy);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: var(--mw-radius-sm);
+}
+.mw-notice i {
+  color: var(--mw-blue);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
 /* Business hours table */
 .mw-hours-table { width: 100%; }
 .mw-hours-table tr { border-bottom: 1px solid #e9eff6; }
