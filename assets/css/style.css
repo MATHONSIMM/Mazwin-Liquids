@@ -275,19 +275,28 @@ a { text-decoration: none; }
 @media (max-width: 991.98px) {
   .mw-burger { display: flex; }
   .mw-nav-links {
+    /* top/bottom deliberately avoided here: .mw-navbar's backdrop-filter makes it
+       the containing block for this fixed child, so offsets are measured from
+       its own box, not the viewport. top:0/left:0/right:0 still line up with the
+       real viewport edges (the navbar itself spans full width flush to the top),
+       and height uses the viewport-relative vh unit so it always fills the
+       screen regardless of the navbar's own (much shorter) box height. */
     position: fixed;
-    top: var(--mw-nav-height);
+    top: 0;
     left: 0;
     right: 0;
-    bottom: 0;
+    height: 100vh;
     background: rgba(255,255,255,0.98);
     backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     flex-direction: column;
     justify-content: flex-start;
-    padding: 2.5rem 2rem;
+    padding: calc(var(--mw-nav-height) + 1.5rem) 2rem 2.5rem;
     gap: 1.75rem;
     transform: translateX(100%);
     transition: transform 0.35s ease;
+    z-index: 1051;
+    overflow-y: auto;
   }
   .mw-nav-links.is-open { transform: translateX(0); }
   .mw-nav-links a { font-size: 1.25rem; }
@@ -358,6 +367,7 @@ a { text-decoration: none; }
   font-size: clamp(2.4rem, 6vw, 4.2rem);
   line-height: 1.05;
   margin: 1.25rem 0 1.25rem;
+  color: #fff;
 }
 .mw-hero-title .accent { color: var(--mw-blue-light); }
 .mw-hero-lead {
@@ -754,6 +764,21 @@ label.mw-label { font-weight: 600; font-size: 0.9rem; color: var(--mw-navy); mar
   margin: 1rem 0 1.5rem;
 }
 .ratio-mw-4-3 { aspect-ratio: 4/3; }
+
+/* Constrains tall/portrait photography (e.g. the smoothie cup shot) to a
+   sane, consistent frame instead of stretching to the full natural height. */
+.mw-portrait-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--mw-radius);
+}
+.mw-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
 
 ::selection { background: var(--mw-blue-light); color: var(--mw-navy); }
 
