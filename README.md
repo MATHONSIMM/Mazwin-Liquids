@@ -4,6 +4,8 @@ A premium, mobile-first, multi-page website for **Mazwin Liquids** — a purifie
 
 > **Pure • Clean • Refreshing**
 
+Mazwin Liquids is a South African (Rand pricing) purified water, purified ice, and fresh smoothie brand positioned as an affordable-but-premium everyday hydration company — think "corner-shop reliability with big-brand polish."
+
 ## Project Overview
 
 This is a static, dependency-light marketing website covering the full customer journey: discovering the brand, browsing products and pricing, viewing a photo gallery, and getting in touch to place an order. It is built with hand-authored HTML5, CSS3 and vanilla JavaScript, styled on top of Bootstrap 5, using Font Awesome for icons, AOS for scroll animations, and Google Fonts (Poppins + Inter) for typography.
@@ -80,21 +82,21 @@ Visit `http://localhost:8000` (or the port `serve` prints).
 
 ## Deployment Guide (GitHub Pages)
 
-1. Create a new GitHub repository (e.g. `Mazwin-Liquids-Website`).
+1. Create a new GitHub repository (e.g. `Mazwin-Liquids`).
 2. Push this project to the `main` branch:
    ```bash
    git init
    git add .
    git commit -m "Initial commit: Mazwin Liquids website"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/Mazwin-Liquids-Website.git
+   git remote add origin https://github.com/<your-username>/Mazwin-Liquids.git
    git push -u origin main
    ```
 3. In the repository on GitHub, go to **Settings → Pages**.
 4. Under **Build and deployment → Source**, choose **Deploy from a branch**.
 5. Select branch `main` and folder `/ (root)`, then **Save**.
 6. GitHub will publish the site at:
-   `https://<your-username>.github.io/Mazwin-Liquids-Website/`
+   `https://<your-username>.github.io/Mazwin-Liquids/`
 
 Because every internal link uses relative paths (`about.html`, `assets/css/style.css`, etc.), the site works correctly both at a custom domain root and under a GitHub Pages project subpath.
 
